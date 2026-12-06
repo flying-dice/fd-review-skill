@@ -30,7 +30,7 @@ format and a short summary shape.
 Four skills that work as one: plan, build, review, and the coordination that delegates them.
 
 - [fd-plan](https://github.com/flying-dice/fd-plan-skill): what to build: product requirements, user stories, acceptance criteria, designs and decisions in a linked requirements vault.
-- [fd-build](https://github.com/flying-dice/fd-build-skill): how to build it: the coding standard, per-language rules, testing and coverage, performance, and UIs with atomic design, Storybook, Playwright and `data-testid`s.
+- [fd-build](https://github.com/flying-dice/fd-build-skill): how to build it: the coding standard, per-language rules, testing and coverage, performance, and UIs with atomic design, Storybook, Karate v2 UI specs and `data-testid`s.
 - [fd-review](https://github.com/flying-dice/fd-review-skill) (this skill): whether it is ready: one checklist for the author and the reviewer of a pull or merge request, reporting only high-value findings.
 - [fd-coordinate](https://github.com/flying-dice/fd-coordinate-skill): how to run it: the main thread coordinates and delegates plan, build and review to workers in fresh, isolated contexts.
 
