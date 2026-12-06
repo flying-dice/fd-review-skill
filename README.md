@@ -2,7 +2,7 @@
 
 The `fd-review` agent skill.
 
-A general-purpose agent skill for reviewing a pull request or merge request, on GitHub, GitLab or anywhere else. It
+The review skill of the [fd skills](#the-fd-skills). A general-purpose agent skill for reviewing a pull request or merge request, on GitHub, GitLab or anywhere else. It
 uses one checklist on both sides, the author before asking for review and the reviewer, so most changes merge after one
 round. It tells an agent how to
 
@@ -12,17 +12,40 @@ round. It tells an agent how to
 - put the pipeline first: never review a red or stale head, read CI's result instead of re-running it, and turn a
   check run by hand into a CI gap;
 - check that the description, commit messages, comments and docs are true of the code and account for the whole diff;
-- check that the user story and acceptance criteria are met, that the diff is one concern with no silent reverts and
+- check that the user story and acceptance criteria (written with
+  [fd-plan](https://github.com/flying-dice/fd-plan-skill)) are met, that the diff is one concern with no silent reverts and
   complete renames, and that breaking changes are declared;
 - judge tests by reading them: they assert the reported behaviour at the real call site (no mutation testing);
 - find regressions in narrowed predicates, deleted guards and unmigrated callers;
-- flag costly design choices against the [fd-coding](https://github.com/flying-dice/fd-coding-skill) standard;
+- flag costly design choices against the [fd-build](https://github.com/flying-dice/fd-build-skill) standard;
 - cite only `file:line`s read at the reviewed head, post every finding in one pass, and keep fix rounds to the
   findings;
 - keep the skill itself current as findings come in.
 
 [`SKILL.md`](SKILL.md) is the whole skill: the bar, the author and reviewer modes, the ten-item checklist, the finding
 format and a short summary shape.
+
+## The fd skills
+
+Three skills that work as one: plan, build, review.
+
+- [fd-plan](https://github.com/flying-dice/fd-plan-skill): what to build: product requirements, user stories, acceptance criteria, designs and decisions in a linked requirements vault.
+- [fd-build](https://github.com/flying-dice/fd-build-skill): how to build it: the coding standard, per-language rules, testing and coverage, performance, and UIs with atomic design, Storybook, Playwright and `data-testid`s.
+- [fd-review](https://github.com/flying-dice/fd-review-skill) (this skill): whether it is ready: one checklist for the author and the reviewer of a pull or merge request, reporting only high-value findings.
+
+Stories written with fd-plan are what fd-build specifies and tests, and what fd-review checks a change against.
+To install all three in a project:
+
+```sh
+mkdir -p .claude/skills
+for s in plan build review; do
+  git submodule add https://github.com/flying-dice/fd-$s-skill.git .agents/skills/fd-$s
+  ln -s ../../.agents/skills/fd-$s .claude/skills/fd-$s
+done
+git add .gitmodules .agents/skills .claude/skills
+git commit -m "Add the fd-plan, fd-build and fd-review skills"
+```
+
 
 ## Install it in a project
 

@@ -41,7 +41,8 @@ Before marking the change ready, and before every re-request:
 
 1. **Pipeline first.** Read CI's result for the head commit (`gh pr checks <n>`, `glab ci status`). Red, running or
    for an older commit: hand back with one finding and stop. Do not review a red or stale head.
-2. **Read the intent**: the description, the linked issue and the user stories or acceptance criteria it serves.
+2. **Read the intent**: the description, the linked issue and the user stories or acceptance criteria it serves
+   (the `fd-plan` skill describes where they live).
 3. **Read the code at the head commit**, in a detached worktree so nothing you do touches the author's branch:
 
    ```sh
@@ -70,7 +71,7 @@ Cite the item by name in each finding.
    code. Figures and words like "only", "every", "never", "N times faster" have evidence behind them. The description
    accounts for every file in the diff and describes nothing the diff lacks.
 3. **Story.** Each acceptance criterion the change claims is met as written, by behaviour a test shows. If a
-   criterion changed, it changed in the requirements first, not only in the change.
+   criterion changed, it changed in the requirements first (see the `fd-plan` skill), not only in the change.
 4. **Hygiene.** One concern per change; unrelated changes are split out. No silent revert of an earlier fix (read the
    history of the lines touched). Renames and removals are complete everywhere: grep the old term across code, tests,
    comments and docs. Breaking changes (public API, config key, CLI flag, wire format, semantics) are declared.
@@ -83,7 +84,7 @@ Cite the item by name in each finding.
    deleted guard, query, check or clause, name the protection that was lost. For every changed interface, every
    caller and consumer is migrated. A function fixed twice gets its contract reviewed, not just the symptom.
 7. **Design.** Flag choices with a real cost: duplication that will drift, a second source of truth, coupling across a
-   real boundary, logic in the wrong layer, complexity nothing needs. The standard is the `fd-coding` skill; point to
+   real boundary, logic in the wrong layer, complexity nothing needs. The standard is the `fd-build` skill; point to
    it rather than restating it, and name the cost that will be paid.
 8. **Docs.** Specs, READMEs, help text and guides affected by the behaviour change in the same change, describe the
    state after it, and agree with each other (grep the changed term). Every added or changed link resolves.
