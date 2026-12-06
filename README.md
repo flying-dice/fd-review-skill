@@ -27,24 +27,25 @@ format and a short summary shape.
 
 ## The fd skills
 
-Three skills that work as one: plan, build, review.
+Four skills that work as one: plan, build, review, and the coordination that delegates them.
 
 - [fd-plan](https://github.com/flying-dice/fd-plan-skill): what to build: product requirements, user stories, acceptance criteria, designs and decisions in a linked requirements vault.
 - [fd-build](https://github.com/flying-dice/fd-build-skill): how to build it: the coding standard, per-language rules, testing and coverage, performance, and UIs with atomic design, Storybook, Playwright and `data-testid`s.
 - [fd-review](https://github.com/flying-dice/fd-review-skill) (this skill): whether it is ready: one checklist for the author and the reviewer of a pull or merge request, reporting only high-value findings.
+- [fd-coordinate](https://github.com/flying-dice/fd-coordinate-skill): how to run it: the main thread coordinates and delegates plan, build and review to workers in fresh, isolated contexts.
 
 Stories and acceptance criteria written with fd-plan are what fd-build turns into `.feature` files before the code,
-and what fd-review checks a change against.
-To install all three in a project:
+and what fd-review checks a change against. fd-coordinate is how the main thread hands each of those to a worker.
+To install all four in a project:
 
 ```sh
 mkdir -p .claude/skills
-for s in plan build review; do
+for s in plan build review coordinate; do
   git submodule add https://github.com/flying-dice/fd-$s-skill.git .agents/skills/fd-$s
   ln -s ../../.agents/skills/fd-$s .claude/skills/fd-$s
 done
 git add .gitmodules .agents/skills .claude/skills
-git commit -m "Add the fd-plan, fd-build and fd-review skills"
+git commit -m "Add the fd-plan, fd-build, fd-review and fd-coordinate skills"
 ```
 
 
