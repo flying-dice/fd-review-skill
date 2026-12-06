@@ -13,8 +13,8 @@ round. It tells an agent how to
   check run by hand into a CI gap;
 - check that the description, commit messages, comments and docs are true of the code and account for the whole diff;
 - check that the user story and acceptance criteria (written with
-  [fd-plan](https://github.com/flying-dice/fd-plan-skill)) are met, that the diff is one concern with no silent reverts and
-  complete renames, and that breaking changes are declared;
+  [fd-plan](https://github.com/flying-dice/fd-plan-skill)) are met and the `.feature` files match them, that the diff
+  is one concern with no silent reverts and complete renames, and that breaking changes are declared;
 - judge tests by reading them: they assert the reported behaviour at the real call site (no mutation testing);
 - find regressions in narrowed predicates, deleted guards and unmigrated callers;
 - flag costly design choices against the [fd-build](https://github.com/flying-dice/fd-build-skill) standard;
@@ -33,7 +33,8 @@ Three skills that work as one: plan, build, review.
 - [fd-build](https://github.com/flying-dice/fd-build-skill): how to build it: the coding standard, per-language rules, testing and coverage, performance, and UIs with atomic design, Storybook, Playwright and `data-testid`s.
 - [fd-review](https://github.com/flying-dice/fd-review-skill) (this skill): whether it is ready: one checklist for the author and the reviewer of a pull or merge request, reporting only high-value findings.
 
-Stories written with fd-plan are what fd-build specifies and tests, and what fd-review checks a change against.
+Stories and acceptance criteria written with fd-plan are what fd-build turns into `.feature` files before the code,
+and what fd-review checks a change against.
 To install all three in a project:
 
 ```sh

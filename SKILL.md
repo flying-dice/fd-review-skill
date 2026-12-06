@@ -70,7 +70,9 @@ Cite the item by name in each finding.
 2. **Claims.** The description, commit messages, and every comment and doc line added in the diff are true of the
    code. Figures and words like "only", "every", "never", "N times faster" have evidence behind them. The description
    accounts for every file in the diff and describes nothing the diff lacks.
-3. **Story.** Each acceptance criterion the change claims is met as written, by behaviour a test shows. If a
+3. **Story.** Each acceptance criterion the change claims is met as written, by behaviour a test shows. The
+   `.feature` files match the plan: every criterion has a scenario that says what the criterion says, and no
+   scenario adds behaviour the plan does not ask for (see `fd-build`'s executable specs). If a
    criterion changed, it changed in the requirements first (see the `fd-plan` skill), not only in the change.
 4. **Hygiene.** One concern per change; unrelated changes are split out. No silent revert of an earlier fix (read the
    history of the lines touched). Renames and removals are complete everywhere: grep the old term across code, tests,
