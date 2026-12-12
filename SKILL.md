@@ -32,7 +32,7 @@ invent one to look thorough. A clean change gets a short approval.
 
 Before marking the change ready, and before every re-request:
 
-1. Push, record the head commit, and wait for CI on that commit.
+1. Run every CI step locally first (fd-build, [Run CI locally](https://github.com/flying-dice/fd-build-skill/blob/main/references/delivery.md#run-ci-locally)), then push once, record the head commit, and wait for CI on that commit. CI confirms; when it fails, reproduce the failure locally before fixing it.
 2. Run the [checklist](#checklist) against the head. Fix every finding, push, and start again from 1.
 3. Write the description so it accounts for the whole diff, and post the [summary](#summary) for that head.
 4. Request review only when the checklist is clean. A summary is valid only for the commit it names.
