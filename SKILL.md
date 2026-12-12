@@ -32,10 +32,20 @@ invent one to look thorough. A clean change gets a short approval.
 
 Before marking the change ready, and before every re-request:
 
-1. Run every CI step locally first (fd-build, [Run CI locally](https://github.com/flying-dice/fd-build-skill/blob/main/references/delivery.md#run-ci-locally)), then push once, record the head commit, and wait for CI on that commit. CI confirms; when it fails, reproduce the failure locally before fixing it.
-2. Run the [checklist](#checklist) against the head. Fix every finding, push, and start again from 1.
-3. Write the description so it accounts for the whole diff, and post the [summary](#summary) for that head.
-4. Request review only when the checklist is clean. A summary is valid only for the commit it names.
+1. Before any push, commit, and with a clean working tree run these on the commit you will push:
+   - Run every CI step locally (fd-build, [Run CI locally](https://github.com/flying-dice/fd-build-skill/blob/main/references/delivery.md#run-ci-locally)). A step that can't run here (macOS without a Mac, a step that needs a repository secret) is listed in the description with its reason, and hosted CI covers it.
+   - Scan every commit you will push for secrets with a scanner that redacts what it finds, before any of it leaves the machine and again after each fix. For example, `gitleaks git --redact --log-opts="<base>..HEAD"` scans each commit, merges and binaries included. Don't page raw patches (`git log -p`) into an agent's context to look for secrets: that output leaves the machine.
+   - Get a local review from an independent model. For example, Codex with Sol 6.2 at high effort: fetch the remote that owns the base, then run `codex review --base <fetched base> -c model=gpt-6.2-sol -c review_model=gpt-6.2-sol -c model_reasoning_effort=high`.
+     - The base is the PR's target branch (`origin/main`, or `upstream/main` from a fork after `git fetch upstream`), so the review covers the whole change and not only what is new since the last push.
+     - For a direct push, the base is the fetched branch you push to. For a new branch with no PR yet, it is the fetched branch it was made from. For the first push to an empty remote, scan the whole history and review against the empty tree (`--base $(git hash-object -t tree /dev/null)`). Local `main` would review nothing.
+     - Set `review_model` as well as `model`: Codex reviews with `review_model` when one is configured, and the run header shows `model`.
+     - The command exits 0 whenever it completes, so read its findings. The review passes only when no P0–P2 finding is left unresolved, meaning fixed, or answered in the description with the reason it doesn't apply.
+   - The review sees the net diff, not each commit, so squash unpublished fixups first.
+   - After any fix, from the review or anywhere else, commit it and run both again. What you push is the commit that passed both.
+2. Push once, record the head commit, and wait for CI on that commit. CI confirms. When it fails, reproduce the failure locally before fixing it. For a job that can't run here, read its log, fix what it shows, run every local step again, and let that job's next hosted run verify the fix. Name the job in the description.
+3. Run the [checklist](#checklist) against the head. Fix every finding locally and start again from 1, without pushing in between: a fix goes through the same local run and review as the change.
+4. Write the description so it accounts for the whole diff, and post the [summary](#summary) for that head.
+5. Request review only when the checklist is clean. A summary is valid only for the commit it names.
 
 ## Reviewer mode
 
