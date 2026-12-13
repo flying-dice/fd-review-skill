@@ -63,6 +63,10 @@ Before marking the change ready, and before every re-request:
    git -C ../review-<n> rev-parse HEAD               # must equal the head CI ran on
    ```
 
+   Where `origin` fetches from a mirror (the neoc repositories fetch from GitHub and take changes on GitLab), fetch the
+   merge request from GitLab's URL instead: `git fetch https://gitlab.beluga-sirius.ts.net/flying-dice/nc/<repo>.git
+   merge-requests/<iid>/head`.
+
 4. **Run the checklist** yourself, from the code, not from the author's summary. Their summary is a claim; check a few
    of its statements against the code.
 5. **Post every finding in one pass**, one thread per finding, then the summary. A partial review buys another round.
